@@ -1,0 +1,141 @@
+﻿@model Actividad3LengProg3.Models.EstudianteViewModel
+@{
+    ViewBag.Title = "Registro de Estudiante";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-image: url('https://cdn.pixabay.com/photo/2024/09/05/08/24/mountain-9024209_1280.jpg');
+            height: 100vh;
+            margin: 0;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            width: 420px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .validation-summary-errors {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Registro de Estudiante</h2>
+
+        <form asp-action="Registrar" method="post">
+            <label>Nombre</label>
+            <input asp-for="Nombre" type="text" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+
+            <label>Matrícula</label>
+            <input asp-for="Matricula" type="text" />
+
+            <label>Carrera</label>
+            <select asp-for="Carrera">
+                <option value="">-- Seleccione --</option>
+                <option>Ingeniería en Software</option>
+                <option>Contabilidad</option>
+                <option>Administración</option>
+                <option>Turismo</option>
+            </select>
+
+            <label>Recinto</label>
+            <select asp-for="Recinto">
+                <option value="">-- Seleccione --</option>
+                <option>Principal</option>
+                <option>La Vega</option>
+                <option>Santiago</option>
+                <option>Santo Domingo</option>
+            </select>
+
+            <label>Correo</label>
+            <input asp-for="Email" type="email" />
+
+            <label>Celular</label>
+            <input asp-for="Celular" type="tel" />
+
+            <label>Teléfono</label>
+            <input asp-for="Telefono" type="tel" />
+
+            <label>Dirección</label>
+            <input asp-for="Direccion" type="text" />
+
+            <label>Fecha de Nacimiento</label>
+            <input asp-for="Fecha_de_Nacimiento" type="date" />
+
+            <label>Género</label>
+            <select asp-for="Genero">
+                <option value="">-- Seleccione --</option>
+                <option>Masculino</option>
+                <option>Femenino</option>
+            </select>
+
+            <label>Turno</label>
+            <select asp-for="Turno">
+                <option value="">-- Seleccione --</option>
+                <option>Matutino</option>
+                <option>Vespertino</option>
+                <option>Nocturno</option>
+            </select>
+
+            <label>Porcentaje de Beca</label>
+            <input asp-for="PorcentajeBeca" type="number" min="0" max="100" />
+
+            <button type="submit">Registrar Estudiante</button>
+        </form>
+    </div>
+</body>
+</html>
+}
